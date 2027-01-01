@@ -1,0 +1,42 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "name": "Muhammad Hussain Riaz Portfolio",
+    "url": "https://hussainriaz-portfolio.vercel.app"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:hussainriaz-portfolio.vercel.app:portfolio:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://hussainriaz-portfolio.vercel.app/api/mcp/server-card",
+      "displayName": "Muhammad Hussain Riaz Portfolio MCP Server",
+      "representativeQueries": [
+        "What data analytics and SQL projects has Muhammad Hussain Riaz built?",
+        "List certifications earned by Muhammad Hussain Riaz",
+        "How can I contact Muhammad Hussain Riaz for a Data Analyst role?"
+      ]
+    },
+    {
+      "identifier": "urn:air:hussainriaz-portfolio.vercel.app:portfolio:markdown",
+      "type": "text/markdown",
+      "url": "https://hussainriaz-portfolio.vercel.app/portfolio.md",
+      "displayName": "Muhammad Hussain Riaz Portfolio (Markdown)",
+      "representativeQueries": [
+        "Read the full portfolio of Muhammad Hussain Riaz",
+        "Summarize skills, education, and experience for Muhammad Hussain Riaz",
+        "Review project findings from Bike Sales and Databel Customer Churn"
+      ]
+    },
+    {
+      "identifier": "urn:air:hussainriaz-portfolio.vercel.app:portfolio:openapi",
+      "type": "application/openapi+json",
+      "url": "https://hussainriaz-portfolio.vercel.app/openapi.json",
+      "displayName": "Muhammad Hussain Riaz Portfolio API Spec",
+      "representativeQueries": [
+        "Discover API endpoints for the Muhammad Hussain Riaz portfolio",
+        "Fetch structured JSON portfolio data schema",
+        "Check portfolio service status and MCP request format"
+      ]
+    }
+  ]
+}

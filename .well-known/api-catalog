@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://hussainriaz-portfolio.vercel.app/data/portfolio.json",
+      "service-desc": [
+        {
+          "href": "https://hussainriaz-portfolio.vercel.app/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://hussainriaz-portfolio.vercel.app/portfolio.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://hussainriaz-portfolio.vercel.app/data/status.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

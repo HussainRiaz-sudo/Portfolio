@@ -1,0 +1,130 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Muhammad Hussain Riaz Portfolio API",
+    "version": "1.0.0",
+    "description": "Read-only portfolio data, Markdown summary, and MCP endpoint for Muhammad Hussain Riaz."
+  },
+  "servers": [
+    {
+      "url": "https://hussainriaz-portfolio.vercel.app"
+    }
+  ],
+  "paths": {
+    "/data/portfolio.json": {
+      "get": {
+        "operationId": "getPortfolioJson",
+        "summary": "Get structured portfolio data as JSON",
+        "responses": {
+          "200": {
+            "description": "Full structured portfolio payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/status.json": {
+      "get": {
+        "operationId": "getServiceStatus",
+        "summary": "Health and availability status",
+        "responses": {
+          "200": {
+            "description": "Service status object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "service": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio.md": {
+      "get": {
+        "operationId": "getPortfolioMarkdown",
+        "summary": "Get the full portfolio in Markdown format",
+        "responses": {
+          "200": {
+            "description": "Markdown representation of the portfolio",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "post": {
+        "operationId": "invokeMcpServer",
+        "summary": "Read-only Streamable HTTP MCP JSON-RPC 2.0 endpoint",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

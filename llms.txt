@@ -1,0 +1,27 @@
+# Muhammad Hussain Riaz
+
+> Portfolio of Muhammad Hussain Riaz — Data & Business Analyst skilled in SQL, Excel, Data Analysis, and Business Intelligence.
+
+Status: Open to Work — Junior Data Analyst | Business Analyst
+Actively seeking my first Data Analyst or Business Analyst role. Open to full-time positions, internships, and freelance engagements. Based in Lahore, Pakistan, with full availability for global remote collaboration.
+
+## Primary Content
+
+- [Full Portfolio (Markdown)](https://hussainriaz-portfolio.vercel.app/portfolio.md): Complete profile, 10 projects, skills, experience, education, and 13 certifications.
+- [Structured Portfolio Data (JSON)](https://hussainriaz-portfolio.vercel.app/data/portfolio.json): Machine-readable JSON generated from index.html and app.js.
+- [Resume (PDF)](https://hussainriaz-portfolio.vercel.app/assets/Muhammad%20Hussain%20Riaz-Junior%20Data%20Analyst.pdf): Current resume download.
+
+## Agent & API Discovery
+
+- [ARD AI Catalog](https://hussainriaz-portfolio.vercel.app/.well-known/ai-catalog.json): Capability manifest for AI registries.
+- [API Catalog (RFC 9727)](https://hussainriaz-portfolio.vercel.app/.well-known/api-catalog): Linkset referencing OpenAPI, Markdown docs, and status.
+- [Agent Skills Index](https://hussainriaz-portfolio.vercel.app/.well-known/agent-skills/index.json): Discoverable SKILL.md with SHA-256 digest.
+- [MCP Server Card](https://hussainriaz-portfolio.vercel.app/api/mcp/server-card): SEP-2127 server card for read-only MCP endpoint.
+- [OpenAPI Specification](https://hussainriaz-portfolio.vercel.app/openapi.json): OpenAPI 3.1 schema for portfolio endpoints.
+- [MCP Endpoint](https://hussainriaz-portfolio.vercel.app/api/mcp): Streamable HTTP JSON-RPC 2.0 read-only MCP server.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/muhammad-hussain-riaz-959a9b254/)
+- [GitHub](https://github.com/HussainRiaz-sudo)
+- [Email](mailto:muhammadhussainriaz123@gmail.com)

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "portfolio-lookup",
+      "type": "skill-md",
+      "description": "Read Muhammad Hussain Riaz portfolio projects, skills, certifications, education, and contact details via Markdown, JSON, or MCP.",
+      "url": "https://hussainriaz-portfolio.vercel.app/.well-known/agent-skills/portfolio-lookup/SKILL.md",
+      "digest": "sha256:cd35e5767d0670045ce2640a9b3b68a6e149f532c5686b453d6b97e4002c1eaa"
+    }
+  ]
+}

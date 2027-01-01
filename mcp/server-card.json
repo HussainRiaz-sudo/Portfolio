@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "app.vercel.hussainriaz-portfolio/portfolio",
+  "version": "1.0.0",
+  "description": "Read-only portfolio MCP server for Muhammad Hussain Riaz (projects, skills, certs, contact).",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hussainriaz-portfolio.vercel.app/api/mcp"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/.well-known/** text eol=lf
+portfolio.md text eol=lf
+llms.txt text eol=lf
+robots.txt text eol=lf
+sitemap.xml text eol=lf
+openapi.json text eol=lf
+/data/** text eol=lf
+/mcp/** text eol=lf
