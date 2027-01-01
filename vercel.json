@@ -8,9 +8,9 @@
       "includeFiles": "{index.html,app.js}"
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "header",
@@ -18,203 +18,111 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/portfolio.md"
+      "dest": "/portfolio.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept",
+        "Access-Control-Allow-Origin": "*"
+      }
     },
     {
-      "source": "/api/mcp/server-card",
-      "destination": "/mcp/server-card.json"
+      "src": "^/(index\\.html)?$",
+      "headers": {
+        "Vary": "Accept",
+        "Link": "</.well-known/ai-catalog.json>; rel=\"ai-catalog\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </portfolio.md>; rel=\"alternate\"; type=\"text/markdown\""
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/mcp/server-card.json",
-      "destination": "/mcp/server-card.json"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Link",
-          "value": "</.well-known/ai-catalog.json>; rel=\"ai-catalog\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </portfolio.md>; rel=\"alternate\"; type=\"text/markdown\""
-        }
-      ]
+      "src": "^/portfolio\\.md$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Link",
-          "value": "</.well-known/ai-catalog.json>; rel=\"ai-catalog\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\", </portfolio.md>; rel=\"alternate\"; type=\"text/markdown\""
-        }
-      ]
+      "src": "^/llms\\.txt$",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/portfolio.md",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        },
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/robots\\.txt$",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "continue": true
     },
     {
-      "source": "/llms.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/sitemap\\.xml$",
+      "headers": {
+        "Content-Type": "application/xml; charset=utf-8"
+      },
+      "continue": true
     },
     {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        }
-      ]
+      "src": "^/\\.well-known/api-catalog$",
+      "headers": {
+        "Content-Type": "application/linkset+json",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/sitemap.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
-        }
-      ]
+      "src": "^/\\.well-known/ai-catalog\\.json$",
+      "headers": {
+        "Content-Type": "application/ai-catalog+json",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/api-catalog",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/linkset+json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/\\.well-known/agent-skills/index\\.json$",
+      "headers": {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/ai-catalog.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/ai-catalog+json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/\\.well-known/agent-skills/.*\\.md$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/agent-skills/index.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/(mcp/server-card\\.json|api/mcp/server-card|\\.well-known/mcp/server-card\\.json)$",
+      "dest": "/mcp/server-card.json",
+      "headers": {
+        "Content-Type": "application/mcp-server-card+json",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600"
+      }
     },
     {
-      "source": "/.well-known/agent-skills/(.*)\\.md",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/openapi\\.json$",
+      "headers": {
+        "Content-Type": "application/openapi+json",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/mcp/server-card.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/mcp-server-card+json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
+      "src": "^/data/.*\\.json$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/api/mcp/server-card",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/mcp-server-card+json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/openapi.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/openapi+json"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    },
-    {
-      "source": "/data/(.*)\\.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "handle": "filesystem"
     }
   ]
 }
